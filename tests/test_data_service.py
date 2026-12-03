@@ -3,7 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from nightfall.cards import get_featured_card_id, get_pool
+from nightfall import cards, catalog
+from nightfall.cards import get_card, get_featured_card_id, get_pool
 from nightfall.data_service import get_dashboard, get_export_data
 from nightfall.database import DatabaseManager
 
@@ -11,19 +12,29 @@ from nightfall.database import DatabaseManager
 class DataServiceTests(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
+        self.previous_catalog_dir = catalog.cache_dir()
+        catalog.set_cache_dir(Path(self.temp_dir.name) / "catalog")
+        cards.reload()
         self.db_path = Path(self.temp_dir.name) / "test.db"
         self.db = DatabaseManager(self.db_path)
         self.account_id = self.db.create_account("dashboard-test")
 
     def tearDown(self):
         self.db.close()
+        catalog.set_cache_dir(self.previous_catalog_dir)
+        cards.reload()
         self.temp_dir.cleanup()
 
     def test_featured_pool_metadata_is_loaded(self):
         self.assertEqual(get_featured_card_id(30001), 13001017)
         self.assertEqual(get_featured_card_id(30008), 13001062)
+        self.assertEqual(get_featured_card_id(30010), 13001065)
         self.assertIsNone(get_featured_card_id(99999))
         self.assertEqual(get_pool(30008)["name"], "幸福无罪论")
+        self.assertEqual(get_pool(30010)["name"], "众手织就的荣光")
+        self.assertEqual(get_card(13001065)["name"], "少年王")
+        self.assertEqual(get_card(13001065)["character"], "幽灵")
+        self.assertEqual(get_card(13001065)["rarity"], 6)
 
     def test_dashboard_builds_intervals_misses_and_current_pity(self):
         self.db.insert_records(self.account_id, [
