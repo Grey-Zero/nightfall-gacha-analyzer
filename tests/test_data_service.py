@@ -29,12 +29,17 @@ class DataServiceTests(unittest.TestCase):
         self.assertEqual(get_featured_card_id(30001), 13001017)
         self.assertEqual(get_featured_card_id(30008), 13001062)
         self.assertEqual(get_featured_card_id(30010), 13001065)
+        self.assertEqual(get_featured_card_id(30011), 13001066)
         self.assertIsNone(get_featured_card_id(99999))
         self.assertEqual(get_pool(30008)["name"], "幸福无罪论")
         self.assertEqual(get_pool(30010)["name"], "众手织就的荣光")
+        self.assertEqual(get_pool(30011)["name"], "破碎圣火之心")
         self.assertEqual(get_card(13001065)["name"], "少年王")
         self.assertEqual(get_card(13001065)["character"], "幽灵")
         self.assertEqual(get_card(13001065)["rarity"], 6)
+        self.assertEqual(get_card(13001066)["name"], "我心炽烈")
+        self.assertEqual(get_card(13001066)["character"], "野狼")
+        self.assertEqual(get_card(13001066)["rarity"], 6)
 
     def test_dashboard_builds_intervals_misses_and_current_pity(self):
         self.db.insert_records(self.account_id, [

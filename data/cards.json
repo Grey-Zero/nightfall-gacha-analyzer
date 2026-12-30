@@ -50,5 +50,6 @@
   { "id": 13001058, "name": "研学休息日", "character": "提线人", "rarity": 5 },
   { "id": 13001062, "name": "终身监护人", "character": "监狱长", "rarity": 6 },
   { "id": 13001063, "name": "执剑人", "character": "骑士", "rarity": 6 },
-  { "id": 13001065, "name": "少年王", "character": "幽灵", "rarity": 6 }
+  { "id": 13001065, "name": "少年王", "character": "幽灵", "rarity": 6 },
+  { "id": 13001066, "name": "我心炽烈", "character": "野狼", "rarity": 6 }
 ]
